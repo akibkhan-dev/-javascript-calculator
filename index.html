@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator — Smart &amp; Simple Calculations</title>
+    <meta
+      name="description"
+      content="Smart &amp; Simple Calculations — A modern, responsive calculator built with HTML5, CSS3, and Vanilla JavaScript."
+    />
+    <meta property="og:title" content="Calculator — Smart &amp; Simple Calculations" />
+    <meta
+      property="og:description"
+      content="Smart &amp; Simple Calculations — A modern, responsive calculator built with HTML5, CSS3, and Vanilla JavaScript."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="3" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="8" y1="11" x2="8.01" y2="11" />
+              <line x1="12" y1="11" x2="12.01" y2="11" />
+              <line x1="16" y1="11" x2="16.01" y2="11" />
+              <line x1="8" y1="15" x2="8.01" y2="15" />
+              <line x1="12" y1="15" x2="12.01" y2="15" />
+              <line x1="16" y1="15" x2="16" y2="18" />
+              <line x1="8" y1="19" x2="12" y2="19" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="app-title">Calculator</h1>
+            <p class="app-subtitle">Smart &amp; Simple Calculations</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <line x1="12" y1="2" x2="12" y2="4" />
+            <line x1="12" y1="20" x2="12" y2="22" />
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+            <line x1="2" y1="12" x2="4" y2="12" />
+            <line x1="20" y1="12" x2="22" y2="12" />
+            <line x1="6.34" y1="17.66" x2="4.93" y2="19.07" />
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+      </header>
+
+      <main class="workspace" aria-label="Calculator Workspace">
+        <section class="calculator" aria-label="Standard Calculator">
+          <div class="display" id="calculator-display">
+            <div
+              id="expression-display"
+              class="display-expression"
+              aria-live="polite"
+              aria-label="Previous expression"
+            ></div>
+
+            <output
+              id="result-display"
+              class="display-value"
+              aria-live="polite"
+              aria-atomic="true"
+              aria-label="Current value"
+            >0</output>
+
+            <div
+              id="error-banner"
+              class="display-error"
+              role="alert"
+              aria-live="assertive"
+              hidden
+            >
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="8" />
+                <line x1="10" y1="6" x2="10" y2="10.5" />
+                <line x1="10" y1="13.8" x2="10.01" y2="13.8" />
+              </svg>
+              <span id="error-message"></span>
+            </div>
+          </div>
+
+          <div class="keypad" role="group" aria-label="Calculator keypad">
+            <!-- Row 1: AC, C, Backspace, Divide -->
+            <button
+              type="button"
+              class="key key-all-clear"
+              data-action="all-clear"
+              data-key="Escape"
+              aria-label="All Clear"
+            >
+              AC
+            </button>
+            <button
+              type="button"
+              class="key key-clear"
+              data-action="clear-entry"
+              data-key="Delete"
+              aria-label="Clear Entry"
+            >
+              C
+            </button>
+            <button
+              type="button"
+              class="key key-clear"
+              data-action="backspace"
+              data-key="Backspace"
+              aria-label="Backspace"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
+                <line x1="18" y1="9" x2="12" y2="15" />
+                <line x1="12" y1="9" x2="18" y2="15" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="key key-operator"
+              data-action="operator"
+              data-value="/"
+              data-key="/"
+              aria-label="Divide"
+            >
+              &divide;
+            </button>
+
+            <!-- Row 2: 7, 8, 9, Multiply -->
+            <button
+              type="button"
+              class="key key-number"
+              data-action="number"
+              data-value="7"
+              data-key="7"
+              aria-label="Seven"
+            >
+              7
+            </button>
+            <button
+              type="button"
+              class="key key-number"
+              data-action="number"
+              data-value="8"
+              data-key="8"
+              aria-label="Eight"
+            >
+              8
+            </button>
+            <button
+              type="button"
+              class="key key-number"
+              data-action="number"
+              data-value="9"
+              data-key="9"
+              aria-label="Nine"
+            >
+              9
+            </button>
+            <button
+              type="button"
+              class="key key-operator"
+              data-action="operator"
+              data-value="*"
+              data-key="*"
+              aria-label="Multiply"
+            >
+              &times;
+            </button>
+
+            <!-- Row 3: 4, 5, 6, Subtract -->
+            <button
+              type="button"
+              class="key key-number"
+              data-action="number"
+              data-value="4"
+              data-key="4"
+              aria-label="Four"
+            >
+              4
+            </button>
+            <button
+              type="button"
+              class="key key-number"
+              data-action="number"
+              data-value="5"
+              data-key="5"
+              aria-label="Five"
+            >
+              5
+            </button>
+            <button
+              type="button"
+              class="key key-number"
+              data-action="number"
+              data-value="6"
+              data-key="6"
+              aria-label="Six"
+            >
+              6
+            </button>
+            <button
+              type="button"
+              class="key key-operator"
+              data-action="operator"
+              data-value="-"
+              data-key="-"
+              aria-label="Subtract"
+            >
+              &minus;
+            </button>
+
+            <!-- Row 4: 1, 2, 3, Add -->
+            <button
+              type="button"
+              class="key key-number"
+              data-action="number"
+              data-value="1"
+              data-key="1"
+              aria-label="One"
+            >
+              1
+            </button>
+            <button
+              type="button"
+              class="key key-number"
+              data-action="number"
+              data-value="2"
+              data-key="2"
+              aria-label="Two"
+            >
+              2
+            </button>
+            <button
+              type="button"
+              class="key key-number"
+              data-action="number"
+              data-value="3"
+              data-key="3"
+              aria-label="Three"
+            >
+              3
+            </button>
+            <button
+              type="button"
+              class="key key-operator"
+              data-action="operator"
+              data-value="+"
+              data-key="+"
+              aria-label="Add"
+            >
+              +
+            </button>
+
+            <!-- Row 5: %, 0, ., = -->
+            <button
+              type="button"
+              class="key key-utility"
+              data-action="percentage"
+              data-key="%"
+              aria-label="Percentage"
+            >
+              %
+            </button>
+            <button
+              type="button"
+              class="key key-number"
+              data-action="number"
+              data-value="0"
+              data-key="0"
+              aria-label="Zero"
+            >
+              0
+            </button>
+            <button
+              type="button"
+              class="key key-number"
+              data-action="decimal"
+              data-key="."
+              aria-label="Decimal point"
+            >
+              .
+            </button>
+            <button
+              type="button"
+              class="key key-equals"
+              data-action="calculate"
+              data-key="Enter"
+              aria-label="Equals"
+            >
+              =
+            </button>
+          </div>
+        </section>
+
+        <aside class="side-panel" aria-label="Calculation History and Shortcuts">
+          <section class="history-section" aria-labelledby="history-heading">
+            <div class="panel-header">
+              <h2 id="history-heading" class="panel-title">Recent History</h2>
+              <button
+                type="button"
+                id="clear-history-btn"
+                class="text-action-btn"
+                aria-label="Clear calculation history"
+                disabled
+              >
+                Clear History
+              </button>
+            </div>
+
+            <ul id="history-list" class="history-list" aria-live="polite"></ul>
+
+            <p id="history-empty" class="history-empty">
+              No calculations yet. Your last 5 results will appear here and can be clicked to reuse.
+            </p>
+          </section>
+
+          <hr class="panel-divider" />
+
+          <section class="shortcuts-section" aria-labelledby="shortcuts-heading">
+            <h2 id="shortcuts-heading" class="panel-title">Keyboard Controls</h2>
+            <dl class="shortcut-list">
+              <div class="shortcut-row">
+                <dt>Digits &amp; Decimal</dt>
+                <dd><kbd>0</kbd>&ndash;<kbd>9</kbd>, <kbd>.</kbd></dd>
+              </div>
+              <div class="shortcut-row">
+                <dt>Operators</dt>
+                <dd><kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>%</kbd></dd>
+              </div>
+              <div class="shortcut-row">
+                <dt>Evaluate</dt>
+                <dd><kbd>Enter</kbd> or <kbd>=</kbd></dd>
+              </div>
+              <div class="shortcut-row">
+                <dt>Delete Last Digit</dt>
+                <dd><kbd>Backspace</kbd></dd>
+              </div>
+              <div class="shortcut-row">
+                <dt>All Clear</dt>
+                <dd><kbd>Esc</kbd></dd>
+              </div>
+            </dl>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script defer src="./script.js"></script>
+  </body>
+</html>
